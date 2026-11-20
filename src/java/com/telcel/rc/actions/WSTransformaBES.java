@@ -6,7 +6,7 @@
 
 package com.telcel.rc.actions;
 
-import com.telcel.rc.utilerias.DBConsultas;
+//import com.telcel.rc.utilerias.DBConsultas;
 import org.apache.log4j.Logger;
 import java.util.ArrayList;
 import java.util.logging.Level;
@@ -23,7 +23,7 @@ import javax.xml.datatype.DatatypeConfigurationException;
         targetNamespace = "http://www.amx.com.mx/mexico/telcel/di/sds/bes/tt/troubleticketservice"
 )
 public class WSTransformaBES {
-    DBConsultas voConsulta = new DBConsultas();
+//    DBConsultas voConsulta = new DBConsultas();
     ConsumirTT voConsumirTT = new ConsumirTT();
     String estatus = "";
     String psStatus = "";
@@ -34,6 +34,7 @@ public class WSTransformaBES {
      * @param ci
      * @param comentario
      * @param estatus
+     * @param folioBes
      * @return
      */
     @WebMethod(operationName = "updateTT")
@@ -41,30 +42,32 @@ public class WSTransformaBES {
             @WebParam(name = "folioInc") String folioInc,
             @WebParam(name = "ci") String ci,
             @WebParam(name = "comentario") String comentario,
-            @WebParam(name = "estatus") String estatus) {
+            @WebParam(name = "estatus") String estatus,
+            @WebParam(name = "folioBes") String folioBes) {
         String vsRes="";
-        ArrayList<String> bdRes;
+//        ArrayList<String> bdRes;
         int vimax;
-        int virel;
-        String folioBES;
+//        int virel;
+//        String folioBES;
         try{
-            vimax = voConsulta.getMaxValue();
+//            vimax = voConsulta.getMaxValue();
             
-            log.info(vimax);
+//            log.info(vimax);
             log.info("Folio del INC: " + folioInc);
             log.info("Comentario del INC: " + comentario);
             log.info("status del INC: " + estatus);
+            log.info("Folio BES: " + folioBes);
             
-            bdRes = voConsulta.getValues(folioInc);
-            if (bdRes.isEmpty()){
-                log.error("No existe un folio de BES relacionado al Incidente en Remedy");
-                vsRes="No existe un folio de BES relacionado al Incidente en Remedy";
-            }else{
-                virel = Integer.parseInt(bdRes.get(0));
-                folioBES = bdRes.get(1);
+//            bdRes = voConsulta.getValues(folioInc);
+//            if (bdRes.isEmpty()){
+//                log.error("No existe un folio de BES relacionado al Incidente en Remedy");
+//                vsRes="No existe un folio de BES relacionado al Incidente en Remedy";
+//            }else{
+//                virel = Integer.parseInt(bdRes.get(0));
+//                folioBES = bdRes.get(1);
                 
-                log.info("Ultimo registro en la base de datos "+vimax);
-                log.info("Folio de BES TT: "+ folioBES);
+//                log.info("Ultimo registro en la base de datos "+vimax);
+                log.info("Folio de BES TT: "+ folioBes);
                 log.info("Folio de Remedy: "+ folioInc);
                 if (comentario.replaceAll(" ", "").toLowerCase().trim().equals("cancelado")){
                     comentario = "EL INCIDENTE HA SIDO CANCELADO SIN DESCRIPCIÓN ESCRITA";
@@ -87,7 +90,7 @@ public class WSTransformaBES {
                         break;
                 }
                 
-                vsRes=voConsumirTT.enviarTT(vimax, folioBES, folioInc, ci, comentario, this.psStatus);
+                vsRes=voConsumirTT.enviarTT(folioBes, folioInc, ci, comentario, this.psStatus);
                 
                 //Crear registro en la base de datos de REMEDY-CONTROL
                 log.info("Resultado de la operación: " +vsRes);
@@ -96,9 +99,9 @@ public class WSTransformaBES {
                     comentario = comentario.substring(0, 3599);
                     log.error("Longitud de la cadena modificada: "+comentario.length());
                 }
-                voConsulta.InsertFolioDB(vimax, virel, folioBES, folioInc, comentario, this.estatus);
-            }
-        }catch(ClassNotFoundException | DatatypeConfigurationException voEx){
+//                voConsulta.InsertFolioDB(vimax, virel, folioBes, folioInc, comentario, this.estatus);
+//            }
+        }catch(DatatypeConfigurationException voEx){
             log.error(voEx);
         }
         return vsRes;

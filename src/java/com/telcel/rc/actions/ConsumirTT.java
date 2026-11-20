@@ -6,7 +6,7 @@
 
 package com.telcel.rc.actions;
 
-import com.infomedia.utils.PropertyLoader;
+//import com.infomedia.utils.PropertyLoader;
 import TransformaBES.ControlDataRequestHeaderType;
 import TransformaBES.ControlDataResponseHeaderType;
 import TransformaBES.DetailFailType;
@@ -18,6 +18,7 @@ import TransformaBES.TroubleTicketServiceException;
 import TransformaBES.TroubleTicketServiceHttpService;
 import TransformaBES.UpdateTTPetType;
 import TransformaBES.UpdateTTRespType;
+import com.infomedia.utils.PropertyLoader;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.GregorianCalendar;
@@ -46,9 +47,9 @@ public class ConsumirTT {
     
     public static final Response result = new Response();
     
-    public String enviarTT(int piFolio, String psFolioBES, String psIncidente, String psCI, String psComentario, String psEstatus) throws DatatypeConfigurationException{
+    public String enviarTT(String psFolioBES, String psIncidente, String psCI, String psComentario, String psEstatus) throws DatatypeConfigurationException{
         log.info("ENVIANDO TT ************");
-        log.info("Folio: "+piFolio);
+//        log.info("Folio: "+piFolio);
         log.info("BES TT: "+psFolioBES);
         log.info("Incidente: "+psIncidente);
         log.info("CI asociado: "+psCI);
@@ -74,7 +75,7 @@ public class ConsumirTT {
         //Objeto tipo ControlDataRequestHeaderType
         ControlDataRequestHeaderType cd = new ControlDataRequestHeaderType();
         cd.setVersion("1.0.0");
-        cd.setMessageUUID(piFolio +"-"+ psIncidente);
+        cd.setMessageUUID("11111-"+ psIncidente);
         cd.setRequestDate(requestDate);
         cd.setSendBy("pre-78ef7c4c-06c8-44e3-b918-56bd");
         //Objeto tipo UpdateTTPetType
@@ -106,10 +107,6 @@ public class ConsumirTT {
                     + "Fecha de respuesta: " + result.getCdResponseDate() + "\n"
                     + "Detalle: " + result.getCdResultCode() + ". " 
                     + result.getCdResultDesc());
-            /*System.out.println("Operacion exitosa ESB:\n"
-                    + "Fecha de respuesta: " + result.getCdResponseDate() + "\n"
-                    + "Detalle: " + result.getCdResultCode() + ". " 
-                    + result.getCdResultDesc());*/
             
             //Recuperar respuesta de Huawei BES TT
             result.setDrCode(drt.getCode());
@@ -118,9 +115,6 @@ public class ConsumirTT {
             log.info("Operacion exitosa BES TT, actor:" + result.getDrActor() + "\n"
                     + "Codigo: " + result.getDrCode() + "\n"
                     + "Detalle: " + result.getDrDescription());
-            /*System.out.println("Operacion exitosa BES TT, actor: " + result.getDrActor() + "\n"
-                    + "Codigo: " + result.getDrCode() + "\n"
-                    + "Detalle: " + result.getDrDescription());*/
         }catch(GeneralException gEx){
             //Clase padre de Excepcion del BUS ESB
             TroubleTicketServiceException tts = gEx.getFaultInfo();
@@ -137,10 +131,6 @@ public class ConsumirTT {
                     + "Fecha de respuesta: " + result.getExcdResponseDate() + "\n"
                     + "Detalle: " + result.getExcdResultCode() + ". " 
                     + result.getExcdResultDesc());
-            /*System.out.println("Error de consumo ESB:\n"
-                    + "Fecha de respuesta: " + result.getExcdResponseDate() + "\n"
-                    + "Detalle: " + result.getExcdResultCode() + ". " 
-                    + result.getExcdResultDesc());*/
             //Recuperar errores de Huawei BES TT
             result.setDfErrorList(dft.getErrors());
             log.error("Error de consumo BES TT:");
@@ -154,10 +144,6 @@ public class ConsumirTT {
                             + "Codigo: " + et.getCode() + "\n"
                             + "Nivel de impacto: " + et.getSeverityLevel() + "\n"
                             + "Detalle: " + et.getDescription());
-                    /*System.out.println("Error #" + cont + ":\n"
-                            + "Codigo: " + et.getCode() + "\n"
-                            + "Nivel de impacto: " + et.getSeverityLevel() + "\n"
-                            + "Detalle: " + et.getDescription());*/
                     cont++;
                 }
             }else{
@@ -167,9 +153,6 @@ public class ConsumirTT {
                 log.error("Codigo: " + result.getEtCode() + "\n"
                         + "Nivel de impacto: " + result.getEtSeverityLevel() + "\n"
                         + "Detalle: " + result.getEtDescription());
-                /*System.out.println("Codigo: " + result.getEtCode() + "\n"
-                        + "Nivel de impacto: " + result.getEtSeverityLevel() + "\n"
-                        + "Detalle: " + result.getEtDescription());*/
             }
             vsRes="Error. Durante la ejecución, detalle en los logs del sistema";
         }

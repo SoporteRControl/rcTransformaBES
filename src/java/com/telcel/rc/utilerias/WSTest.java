@@ -15,8 +15,8 @@ import com.telcel.rc.actions.WSTransformaBES;
 public class WSTest {
     public static void main(String arg[]){
         WSTransformaBES wsTest = new WSTransformaBES();
-        String vRes;
-        vRes = wsTest.updateTT("INC000009054007", "", "CANCELADO DE PRUEBA", "Cancelled");
+        String vRes = "";
+//        vRes = wsTest.updateTT("INC000009054007", "", "CANCELADO DE PRUEBA", "Cancelled");
         System.out.println("RESULTADO DE LA OPERACION: " +vRes);
     }
 }
