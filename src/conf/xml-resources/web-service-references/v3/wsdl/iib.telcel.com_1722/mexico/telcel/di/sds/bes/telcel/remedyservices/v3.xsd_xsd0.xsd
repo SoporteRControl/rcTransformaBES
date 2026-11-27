@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="UTF-8"?><!--File RemedyServices_esb_schema1.xsd, application D16_Remedy_v3_TEL014--><xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.amx.com.mx/mexico/telcel/di/sds/bes/ti/esb/remedyservices" xmlns:ibmSchExtn="http://www.ibm.com/schema/extensions" xmlns:tlc="http://amx.com/mexico/telcel/esb/v1_2" xmlns:tns="http://www.amx.com.mx/mexico/telcel/di/sds/bes/ti/esb/remedyservices">
+     <xs:import namespace="http://amx.com/mexico/telcel/esb/v1_2" schemaLocation="http://iib.telcel.com:1722/mexico/telcel/di/sds/bes/telcel/remedyservices/v3?xsd=xsd1"/>
+     
+     <xs:simpleType name="Entero1dType">
+          <xs:restriction base="xs:int">
+               <xs:totalDigits value="1"/>
+          </xs:restriction>
+     </xs:simpleType>
+     <xs:simpleType name="CadenaAlfanumerica100Type">
+          <xs:restriction base="xs:string">
+               <xs:minLength value="0"/>
+               <xs:maxLength value="100"/>
+          </xs:restriction>
+     </xs:simpleType>
+     <xs:simpleType name="CadenaAlfanumerica10Type">
+          <xs:restriction base="xs:string">
+               <xs:minLength value="0"/>
+               <xs:maxLength value="10"/>
+          </xs:restriction>
+     </xs:simpleType>
+     <xs:simpleType name="CadenaAlfanumerica250Type">
+          <xs:restriction base="xs:string">
+               <xs:minLength value="0"/>
+               <xs:maxLength value="250"/>
+          </xs:restriction>
+     </xs:simpleType>
+     <xs:simpleType name="Telco_MSISDNType">
+          <xs:restriction base="xs:string">
+               <xs:length fixed="true" value="10"/>
+          </xs:restriction>
+     </xs:simpleType>
+     <xs:simpleType name="CadenaAlfanumerica8Type">
+          <xs:restriction base="xs:string">
+               <xs:minLength value="0"/>
+               <xs:maxLength value="8"/>
+          </xs:restriction>
+     </xs:simpleType>
+     <xs:simpleType name="CadenaAlfanumerica30Type">
+          <xs:restriction base="xs:string">
+               <xs:minLength value="0"/>
+               <xs:maxLength value="30"/>
+          </xs:restriction>
+     </xs:simpleType>
+     <xs:simpleType name="CadenaAlfanumerica50Type">
+          <xs:restriction base="xs:string">
+               <xs:minLength value="0"/>
+               <xs:maxLength value="50"/>
+          </xs:restriction>
+     </xs:simpleType>
+     <xs:simpleType name="CadenaAlfanumerica5Type">
+         <xs:annotation>
+               <xs:documentation>Cadena (string) de 5 caracteres, que admite cualquier valor alfanumérico y vacío.</xs:documentation>
+          </xs:annotation>
+          <xs:restriction base="xs:string">
+               <xs:minLength value="0"/>
+               <xs:maxLength value="5"/>
+          </xs:restriction>
+     </xs:simpleType>
+     <xs:simpleType name="CadenaAlfanumerica3Type">
+          <xs:restriction base="xs:string">
+               <xs:minLength value="0"/>
+               <xs:maxLength value="3"/>
+          </xs:restriction>
+     </xs:simpleType>
+     <xs:simpleType name="Entero4dType">
+          <xs:restriction base="xs:int">
+               <xs:totalDigits value="4"/>
+          </xs:restriction>
+     </xs:simpleType>
+     <xs:simpleType name="CadenaAlfanumerica150Type">
+          <xs:restriction base="xs:string">
+               <xs:minLength value="0"/>
+               <xs:maxLength value="150"/>
+          </xs:restriction>
+     </xs:simpleType>
+     <xs:simpleType name="Integer1DigitoType">
+          <xs:annotation>
+               <xs:documentation>Integer de una posicion</xs:documentation>
+          </xs:annotation>
+          <xs:restriction base="xs:integer">
+               <xs:maxInclusive value="9"/>
+               <xs:minInclusive value="0"/>
+               <xs:totalDigits value="1"/>
+               <xs:fractionDigits value="0"/>
+          </xs:restriction>
+     </xs:simpleType>
+     <xs:simpleType name="BoleanoType">
+          <xs:restriction base="xs:boolean"/>
+     </xs:simpleType>
+     <xs:simpleType name="Entero9dType">
+          <xs:restriction base="xs:int">
+               <xs:totalDigits value="9"/>
+          </xs:restriction>
+     </xs:simpleType>
+     <xs:simpleType name="CadenaAlfanumerica512Type">
+          <xs:annotation>
+               <xs:documentation>Cadena (string) de 512 caracteres, que admite cualquier valor alfanumérico y vacío.</xs:documentation>
+          </xs:annotation>
+          <xs:restriction base="xs:string">
+               <xs:minLength value="0"/>
+               <xs:maxLength value="512"/>
+          </xs:restriction>
+     </xs:simpleType>
+     <xs:simpleType name="CadenaAlfanumerica1000Type">
+          <xs:annotation>
+               <xs:documentation>Cadena (string) de 1000 caracteres, que admite cualquier valor alfanumérico y vacío.</xs:documentation>
+          </xs:annotation>
+          <xs:restriction base="xs:string">
+               <xs:minLength value="0"/>
+               <xs:maxLength value="1000"/>
+          </xs:restriction>
+     </xs:simpleType>
+     
+     
+     <xs:complexType name="ListaNombreDocumentosType">
+          <xs:annotation>
+               <xs:documentation>Tipo de dato complejo que contiene una lista de nombres asociados a una serie de documentos.</xs:documentation>
+          </xs:annotation>
+          <xs:sequence>
+               <xs:element maxOccurs="unbounded" name="nombreDocumento" type="tns:CadenaAlfanumerica512Type"/>
+          </xs:sequence>
+     </xs:complexType>
+     <xs:complexType name="CrearIncidente">
+          <xs:sequence>
+               <xs:element name="controlData" type="tlc:ControlDataRequestHeaderType"/>
+               <xs:element name="crearIncidente" type="tns:CrearIncidentePetType"/>
+          </xs:sequence>
+     </xs:complexType>
+     <xs:complexType name="CrearIncidenteResponse">
+          <xs:sequence>
+               <xs:element name="controlData" type="tlc:ControlDataResponseHeaderType"/>
+               <xs:element name="detailResponse" type="tlc:DetailResponseType"/>
+               <xs:element name="crearIncidenteResponse" type="tns:CrearIncidenteRespType"/>
+          </xs:sequence>
+     </xs:complexType>
+     <xs:complexType name="ReabrirIncidente">
+          <xs:sequence>
+               <xs:element name="controlData" type="tlc:ControlDataRequestHeaderType"/>
+               <xs:element name="reabrirIncidente" type="tns:ReabrirIncidentePetType"/>
+          </xs:sequence>
+     </xs:complexType>
+     <xs:complexType name="ReabrirIncidenteResponse">
+          <xs:sequence>
+               <xs:element name="controlData" type="tlc:ControlDataResponseHeaderType"/>
+               <xs:element name="detailResponse" type="tlc:DetailResponseType"/>
+               <xs:element name="reabrirIncidenteResponse" type="tns:ReabrirIncidenteRespType"/>
+          </xs:sequence>
+     </xs:complexType>
+     <xs:complexType name="CancelarIncidente">
+          <xs:sequence>
+               <xs:element name="controlData" type="tlc:ControlDataRequestHeaderType"/>
+               <xs:element name="cancelarIncidente" type="tns:CancelarIncidentePetType"/>
+          </xs:sequence>
+     </xs:complexType>
+     <xs:complexType name="CancelarIncidenteResponse">
+          <xs:sequence>
+               <xs:element name="controlData" type="tlc:ControlDataResponseHeaderType"/>
+               <xs:element name="detailResponse" type="tlc:DetailResponseType"/>
+               <xs:element name="cancelarIncidenteResponse" type="tns:CancelarIncidenteRespType"/>
+          </xs:sequence>
+     </xs:complexType>
+     <xs:complexType name="RemedyServicesException">
+          <xs:sequence>
+               <xs:element name="controlData" type="tlc:ControlDataResponseHeaderType"/>
+               <xs:element name="detailFail" type="tlc:DetailFailType"/>
+          </xs:sequence>
+     </xs:complexType>
+     <xs:complexType name="CrearIncidentePetType">
+        <xs:sequence>
+               <xs:element maxOccurs="1" minOccurs="1" name="estatus" type="tns:Entero1dType"/>
+               <xs:element maxOccurs="1" minOccurs="1" name="resumen" type="tns:CadenaAlfanumerica100Type"/>
+               <xs:element maxOccurs="1" minOccurs="0" name="telefonoCasa" type="tns:CadenaAlfanumerica10Type"/>
+               <xs:element maxOccurs="1" minOccurs="1" name="tipoCliente" type="tns:Entero1dType"/>
+               <xs:element maxOccurs="1" minOccurs="0" name="nombre" type="tns:CadenaAlfanumerica250Type"/>
+               <xs:element maxOccurs="1" minOccurs="0" name="tecnologia" type="tns:Entero1dType"/>
+               <xs:element maxOccurs="1" minOccurs="0" name="fechaFalla" type="tlc:DateTimeType"/>
+               <xs:element maxOccurs="1" minOccurs="0" name="companiaOrigen" type="tlc:CadenaAlfanumerica20Type"/>
+               <xs:element maxOccurs="1" minOccurs="1" name="numeroOrigen" type="tns:Telco_MSISDNType"/>
+               <xs:element maxOccurs="1" minOccurs="1" name="regionOrigen" type="tns:CadenaAlfanumerica8Type"/>
+               <xs:element maxOccurs="1" minOccurs="0" name="lugarOrigen" type="tns:CadenaAlfanumerica100Type"/>
+               <xs:element maxOccurs="1" minOccurs="0" name="marca" type="tns:CadenaAlfanumerica30Type"/>
+               <xs:element maxOccurs="1" minOccurs="0" name="modelo" type="tns:CadenaAlfanumerica30Type"/>
+               <xs:element maxOccurs="1" minOccurs="0" name="companiaDestino" type="tlc:CadenaAlfanumerica20Type"/>
+               <xs:element maxOccurs="1" minOccurs="0" name="numeroDestino" type="tns:Telco_MSISDNType"/>
+               <xs:element maxOccurs="1" minOccurs="0" name="regionDestino" type="tns:CadenaAlfanumerica8Type"/>
+               <xs:element maxOccurs="1" minOccurs="0" name="lugarDestino" type="tlc:CadenaAlfanumerica20Type"/>
+               <xs:element maxOccurs="1" minOccurs="0" name="regionProblema" type="tns:CadenaAlfanumerica8Type"/>
+               <xs:element maxOccurs="1" minOccurs="0" name="estado" type="tns:CadenaAlfanumerica50Type"/>
+               <xs:element maxOccurs="1" minOccurs="0" name="delegacion" type="tns:CadenaAlfanumerica50Type"/>
+               <xs:element maxOccurs="1" minOccurs="0" name="colonia" type="tns:CadenaAlfanumerica50Type"/>
+               <xs:element maxOccurs="1" minOccurs="0" name="codigoPostal" type="tns:CadenaAlfanumerica5Type"/>
+               <xs:element maxOccurs="1" minOccurs="0" name="tipoNumero" type="tns:CadenaAlfanumerica10Type"/>
+               <xs:element maxOccurs="1" minOccurs="0" name="direccion" type="tns:CadenaAlfanumerica100Type"/>
+               <xs:element maxOccurs="1" minOccurs="0" name="entreCalles" type="tns:CadenaAlfanumerica100Type"/>
+               <xs:element maxOccurs="1" minOccurs="1" name="modalidadDelServicio" type="tns:Entero1dType"/>
+               <xs:element maxOccurs="1" minOccurs="1" name="compania" type="tns:CadenaAlfanumerica30Type"/>
+               <xs:element maxOccurs="1" minOccurs="0" name="coordenadas" type="tns:CadenaAlfanumerica100Type"/>
+               <xs:element maxOccurs="1" minOccurs="1" name="cuenta" type="tns:CadenaAlfanumerica30Type"/>
+               <xs:element maxOccurs="1" minOccurs="1" name="usuarioRemedy" type="tns:CadenaAlfanumerica250Type"/>
+               <xs:element maxOccurs="1" minOccurs="1" name="tipoServicio" type="tns:Entero1dType"/>
+               <xs:element maxOccurs="1" minOccurs="1" name="tipoIncidente" type="tns:CadenaAlfanumerica3Type"/>
+               <xs:element maxOccurs="1" minOccurs="1" name="fuenteReporte" type="tns:Entero4dType"/>
+               <xs:element maxOccurs="1" minOccurs="0" name="notasUsuario" type="tns:CadenaAlfanumerica1000Type"/>
+               <xs:element maxOccurs="1" minOccurs="1" name="catNivel1" type="tlc:CadenaAlfanumerica20Type"/>
+               <xs:element maxOccurs="1" minOccurs="1" name="catNivel2" type="tlc:CadenaAlfanumerica20Type"/>
+               <xs:element maxOccurs="1" minOccurs="1" name="catNivel3" type="tlc:CadenaAlfanumerica20Type"/>
+               <xs:element maxOccurs="1" minOccurs="1" name="productCat1" type="tlc:CadenaAlfanumerica20Type"/>
+               <xs:element maxOccurs="1" minOccurs="1" name="productCat2" type="tlc:CadenaAlfanumerica20Type"/>
+               <xs:element maxOccurs="1" minOccurs="1" name="productCat3" type="tns:CadenaAlfanumerica30Type"/>
+               <xs:element maxOccurs="1" minOccurs="1" name="descripcionFalla" type="tns:CadenaAlfanumerica150Type"/>
+               <xs:element maxOccurs="1" minOccurs="1" name="incidenteBES" type="tlc:CadenaAlfanumerica20Type"/>
+               <xs:element maxOccurs="1" minOccurs="1" name="documentosAdjuntos" type="tns:Integer1DigitoType"/>
+               <xs:element maxOccurs="1" minOccurs="0" name="listaNombreDocumentos" type="tns:ListaNombreDocumentosType"/>
+               <xs:element maxOccurs="1" minOccurs="1" name="z1DAction" type="tns:CadenaAlfanumerica50Type"/>
+               <xs:element maxOccurs="1" minOccurs="1" name="firstName" type="tns:CadenaAlfanumerica50Type"/>
+               <xs:element maxOccurs="1" minOccurs="1" name="lastName" type="tns:CadenaAlfanumerica50Type"/>
+               <xs:element maxOccurs="1" minOccurs="1" name="z1DActivityType" type="tns:CadenaAlfanumerica50Type"/>
+               <xs:element maxOccurs="1" minOccurs="1" name="z1DWorklogDetails" type="tns:CadenaAlfanumerica50Type"/>
+               <xs:element maxOccurs="1" minOccurs="1" name="z1DSecureLog" type="tns:CadenaAlfanumerica50Type"/>
+               <xs:element maxOccurs="1" minOccurs="1" name="z1DViewAccess" type="tns:CadenaAlfanumerica50Type"/>
+          </xs:sequence>
+     </xs:complexType>
+     <xs:complexType name="CrearIncidenteRespType">
+          <xs:sequence>
+               <xs:element maxOccurs="1" minOccurs="1" name="incidenteRemedy" type="tlc:CadenaAlfanumerica20Type"/>
+          </xs:sequence>
+     </xs:complexType>
+     <xs:complexType name="ReabrirIncidentePetType">
+          <xs:sequence>
+               <xs:element maxOccurs="1" minOccurs="1" name="descripcion" type="tns:CadenaAlfanumerica250Type"/>
+               <xs:element maxOccurs="1" minOccurs="1" name="incidenteBes" type="tlc:CadenaAlfanumerica20Type"/>
+               <xs:element maxOccurs="1" minOccurs="0" name="numeroIncidente2" type="tlc:CadenaAlfanumerica20Type"/>
+               <xs:element maxOccurs="1" minOccurs="1" name="documentosAdjuntos" type="tns:Integer1DigitoType"/>
+               <xs:element maxOccurs="1" minOccurs="0" name="listaNombreDocumentos" type="tns:ListaNombreDocumentosType"/>
+               <xs:element maxOccurs="1" minOccurs="1" name="z1DActivityType" type="tns:CadenaAlfanumerica50Type"/>
+               <xs:element maxOccurs="1" minOccurs="1" name="z1DViewAccess" type="tns:CadenaAlfanumerica50Type"/>
+               <xs:element maxOccurs="1" minOccurs="1" name="z1DSecureLog" type="tns:CadenaAlfanumerica50Type"/>
+          </xs:sequence>
+     </xs:complexType>
+     <xs:complexType name="ReabrirIncidenteRespType">
+          <xs:sequence>
+               <xs:element maxOccurs="1" minOccurs="1" name="indicador" type="tns:BoleanoType"/>
+          </xs:sequence>
+     </xs:complexType>
+     <xs:complexType name="CancelarIncidentePetType">
+          <xs:sequence>
+               <xs:element maxOccurs="1" minOccurs="1" name="descripcion" type="tns:CadenaAlfanumerica250Type"/>
+               <xs:element maxOccurs="1" minOccurs="1" name="incidenteBes" type="tlc:CadenaAlfanumerica20Type"/>
+               <xs:element maxOccurs="1" minOccurs="0" name="numeroIncidente2" type="tlc:CadenaAlfanumerica20Type"/>
+               <xs:element maxOccurs="1" minOccurs="1" name="razonEstatus" type="tns:Entero9dType"/>
+          </xs:sequence>
+     </xs:complexType>
+     <xs:complexType name="CancelarIncidenteRespType">
+          <xs:sequence>
+               <xs:element maxOccurs="1" minOccurs="1" name="indicador" type="tns:BoleanoType"/>
+          </xs:sequence>
+     </xs:complexType>
+     <xs:element ibmSchExtn:docRoot="true" name="crearIncidente" type="tns:CrearIncidente"/>
+     <xs:element ibmSchExtn:docRoot="true" name="crearIncidenteResponse" type="tns:CrearIncidenteResponse"/>
+     <xs:element ibmSchExtn:docRoot="true" name="reabrirIncidente" type="tns:ReabrirIncidente"/>
+     <xs:element ibmSchExtn:docRoot="true" name="reabrirIncidenteResponse" type="tns:ReabrirIncidenteResponse"/>
+     <xs:element ibmSchExtn:docRoot="true" name="cancelarIncidente" type="tns:CancelarIncidente"/>
+     <xs:element ibmSchExtn:docRoot="true" name="cancelarIncidenteResponse" type="tns:CancelarIncidenteResponse"/>
+     <xs:element name="generalException" type="tns:RemedyServicesException"/>
+     <xs:element name="crearIncidentePeticion" type="tns:CrearIncidentePetType"/>
+     <xs:element name="reabrirIncidentePeticion" type="tns:ReabrirIncidentePetType"/>
+     <xs:element name="cancelarIncidentePeticion" type="tns:CancelarIncidentePetType"/>
+</xs:schema>

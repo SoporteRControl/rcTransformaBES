@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?><!--File RemedyServices_esb.wsdl, application D16_Remedy_v3_TEL014--><wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="RemedyServices" targetNamespace="http://www.amx.com.mx/mexico/telcel/di/sds/bes/ti/esb/remedyservices" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tns="http://www.amx.com.mx/mexico/telcel/di/sds/bes/ti/esb/remedyservices" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+     <wsdl:documentation>
+          <wsdl:appinfo source="WMQI_APPINFO">
+               <MRWSDLAppInfo imported="true">
+                    <binding hasEncoding="false" imported="true" name="RemedyServicesHttpBinding" originalBindingStyle="document"/>
+               </MRWSDLAppInfo>
+          </wsdl:appinfo>
+     </wsdl:documentation>
+     
+     <wsdl:types>
+          <xsd:schema targetNamespace="http://www.amx.com.mx/mexico/telcel/di/sds/bes/ti/esb/remedyservices">
+               <xsd:include schemaLocation="http://iib.telcel.com:1722/mexico/telcel/di/sds/bes/telcel/remedyservices/v3?xsd=xsd0"/>
+          </xsd:schema>
+     </wsdl:types>
+     <wsdl:message name="crearIncidenteRequest">
+          <wsdl:part element="tns:crearIncidente" name="crearIncidenteRequest"/>
+     </wsdl:message>
+     <wsdl:message name="crearIncidenteResponse">
+          <wsdl:part element="tns:crearIncidenteResponse" name="crearIncidenteResponse"/>
+     </wsdl:message>
+     <wsdl:message name="reabrirIncidenteRequest">
+          <wsdl:part element="tns:reabrirIncidente" name="reabrirIncidenteRequest"/>
+     </wsdl:message>
+     <wsdl:message name="reabrirIncidenteResponse">
+          <wsdl:part element="tns:reabrirIncidenteResponse" name="reabrirIncidenteResponse"/>
+     </wsdl:message>
+     <wsdl:message name="cancelarIncidenteRequest">
+          <wsdl:part element="tns:cancelarIncidente" name="cancelarIncidenteRequest"/>
+     </wsdl:message>
+     <wsdl:message name="cancelarIncidenteResponse">
+          <wsdl:part element="tns:cancelarIncidenteResponse" name="cancelarIncidenteResponse"/>
+     </wsdl:message>
+     <wsdl:message name="generalException">
+          <wsdl:part element="tns:generalException" name="generalException"/>
+     </wsdl:message>
+     <wsdl:portType name="RemedyServices">
+          <wsdl:operation name="crearIncidente">
+               <wsdl:input message="tns:crearIncidenteRequest" name="crearIncidenteRequest"/>
+               <wsdl:output message="tns:crearIncidenteResponse" name="crearIncidenteResponse"/>
+               <wsdl:fault message="tns:generalException" name="generalException"/>
+          </wsdl:operation>
+          <wsdl:operation name="reabrirIncidente">
+               <wsdl:input message="tns:reabrirIncidenteRequest" name="reabrirIncidenteRequest"/>
+               <wsdl:output message="tns:reabrirIncidenteResponse" name="reabrirIncidenteResponse"/>
+               <wsdl:fault message="tns:generalException" name="generalException"/>
+          </wsdl:operation>
+          <wsdl:operation name="cancelarIncidente">
+               <wsdl:input message="tns:cancelarIncidenteRequest" name="cancelarIncidenteRequest"/>
+               <wsdl:output message="tns:cancelarIncidenteResponse" name="cancelarIncidenteResponse"/>
+               <wsdl:fault message="tns:generalException" name="generalException"/>
+          </wsdl:operation>
+     </wsdl:portType>
+     <wsdl:binding name="RemedyServicesHttpBinding" type="tns:RemedyServices">
+          <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+          <wsdl:operation name="crearIncidente">
+               <soap:operation soapAction="http://www.amx.com.mx/mexico/telcel/di/sds/bes/ti/esb/remedyservices/crearIncidente"/>
+               <wsdl:input name="crearIncidenteRequest">
+                    <soap:body use="literal"/>
+               </wsdl:input>
+               <wsdl:output name="crearIncidenteResponse">
+                    <soap:body use="literal"/>
+               </wsdl:output>
+               <wsdl:fault name="generalException">
+                    <soap:fault name="generalException" use="literal"/>
+               </wsdl:fault>
+          </wsdl:operation>
+          <wsdl:operation name="reabrirIncidente">
+               <soap:operation soapAction="http://www.amx.com.mx/mexico/telcel/di/sds/bes/ti/esb/remedyservices/reabrirIncidente"/>
+               <wsdl:input name="reabrirIncidenteRequest">
+                    <soap:body use="literal"/>
+               </wsdl:input>
+               <wsdl:output name="reabrirIncidenteResponse">
+                    <soap:body use="literal"/>
+               </wsdl:output>
+               <wsdl:fault name="generalException">
+                    <soap:fault name="generalException" use="literal"/>
+               </wsdl:fault>
+          </wsdl:operation>
+          <wsdl:operation name="cancelarIncidente">
+               <soap:operation soapAction="http://www.amx.com.mx/mexico/telcel/di/sds/bes/ti/esb/remedyservices/cancelarIncidente"/>
+               <wsdl:input name="cancelarIncidenteRequest">
+                    <soap:body use="literal"/>
+               </wsdl:input>
+               <wsdl:output name="cancelarIncidenteResponse">
+                    <soap:body use="literal"/>
+               </wsdl:output>
+               <wsdl:fault name="generalException">
+                    <soap:fault name="generalException" use="literal"/>
+               </wsdl:fault>
+          </wsdl:operation>
+     </wsdl:binding>
+     <wsdl:service name="RemedyServicesHttpService">
+          <wsdl:port binding="tns:RemedyServicesHttpBinding" name="RemedyServicesHttpPort">
+               <soap:address location="http://iib.telcel.com:1722/mexico/telcel/di/sds/bes/telcel/remedyservices/v3"/>
+          </wsdl:port>
+     </wsdl:service>
+</wsdl:definitions>

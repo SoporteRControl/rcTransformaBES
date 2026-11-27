@@ -32,4 +32,64 @@
                 JAX-WS WSIMPORT SECTION
                 ===================
             -->
+    <target name="wsimport-init" depends="init">
+        <fail if="${wsimport.bad.version}" message="WsImport ant task defined in the classpath ${j2ee.platform.wsimport.classpath} has a serious bug. See http://wiki.netbeans.org/MetroIssue for details."/>
+        <mkdir dir="${build.generated.sources.dir}/jax-ws"/>
+        <property name="j2ee.platform.wsimport.classpath" value="${libs.jaxws21.classpath}"/>
+        <taskdef name="wsimport" classname="com.sun.tools.ws.ant.WsImport">
+            <classpath path="${java.home}/../lib/tools.jar:${j2ee.platform.wsimport.classpath}:${javac.classpath}"/>
+        </taskdef>
+        <condition property="conf-dir" value="${conf.dir}/" else="">
+            <isset property="conf.dir"/>
+        </condition>
+    </target>
+    <target name="wsimport-client-v1" depends="wsimport-init">
+        <mkdir dir="${build.generated.dir}/jax-wsCache/v1"/>
+        <wsimport sourcedestdir="${build.generated.dir}/jax-wsCache/v1" destdir="${build.generated.dir}/jax-wsCache/v1" wsdl="${basedir}/${conf-dir}xml-resources/web-service-references/v1/wsdl/iib.telcel.com_1730/mexico/telcel/di/sds/bes/tt/troubleticketservice/v1.wsdl" catalog="catalog.xml" encoding="${source.encoding}" extension="true" verbose="true" fork="false" wsdlLocation="http://iib.telcel.com:1730/mexico/telcel/di/sds/bes/tt/troubleticketservice/v1?wsdl" xnocompile="true" xendorsed="true" package="com.telcel.bes.troubleticketservice">
+            <depends file="${basedir}/${conf-dir}xml-resources/web-service-references/v1/wsdl/iib.telcel.com_1730/mexico/telcel/di/sds/bes/tt/troubleticketservice/v1.wsdl"/>
+            <produces dir="${build.generated.dir}/jax-wsCache/v1"/>
+        </wsimport>
+        <copy todir="${build.generated.sources.dir}/jax-ws">
+            <fileset dir="${build.generated.dir}/jax-wsCache/v1">
+                <include name="**/*.java"/>
+            </fileset>
+        </copy>
+    </target>
+    <target name="wsimport-client-clean-v1" depends="-init-project">
+        <delete dir="${build.generated.sources.dir}/jax-ws/com/telcel/bes/troubleticketservice"/>
+        <delete dir="${build.generated.dir}/jax-wsCache/v1"/>
+    </target>
+    <target name="wsimport-client-v3" depends="wsimport-init">
+        <mkdir dir="${build.generated.dir}/jax-wsCache/v3"/>
+        <wsimport sourcedestdir="${build.generated.dir}/jax-wsCache/v3" destdir="${build.generated.dir}/jax-wsCache/v3" wsdl="${basedir}/${conf-dir}xml-resources/web-service-references/v3/wsdl/iib.telcel.com_1722/mexico/telcel/di/sds/bes/telcel/remedyservices/v3.wsdl" catalog="catalog.xml" encoding="${source.encoding}" extension="true" verbose="true" fork="false" wsdlLocation="http://iib.telcel.com:1722/mexico/telcel/di/sds/bes/telcel/remedyservices/v3?wsdl" xnocompile="true" xendorsed="true" package="TransformaBES">
+            <depends file="${basedir}/${conf-dir}xml-resources/web-service-references/v3/wsdl/iib.telcel.com_1722/mexico/telcel/di/sds/bes/telcel/remedyservices/v3.wsdl"/>
+            <produces dir="${build.generated.dir}/jax-wsCache/v3"/>
+        </wsimport>
+        <copy todir="${build.generated.sources.dir}/jax-ws">
+            <fileset dir="${build.generated.dir}/jax-wsCache/v3">
+                <include name="**/*.java"/>
+            </fileset>
+        </copy>
+    </target>
+    <target name="wsimport-client-clean-v3" depends="-init-project">
+        <delete dir="${build.generated.sources.dir}/jax-ws/TransformaBES"/>
+        <delete dir="${build.generated.dir}/jax-wsCache/v3"/>
+    </target>
+    <target name="wsimport-client-v1_1" depends="wsimport-init">
+        <mkdir dir="${build.generated.dir}/jax-wsCache/v1_1"/>
+        <wsimport sourcedestdir="${build.generated.dir}/jax-wsCache/v1_1" destdir="${build.generated.dir}/jax-wsCache/v1_1" wsdl="${basedir}/${conf-dir}xml-resources/web-service-references/v1_1/wsdl/iib.telcel.com_1730/mexico/telcel/di/sds/bes/tt/troubleticketservice/v1.wsdl" catalog="catalog.xml" encoding="${source.encoding}" extension="true" verbose="true" fork="false" wsdlLocation="http://iib.telcel.com:1730/mexico/telcel/di/sds/bes/tt/troubleticketservice/v1?wsdl" xnocompile="true" xendorsed="true" package="TransformaBES">
+            <depends file="${basedir}/${conf-dir}xml-resources/web-service-references/v1_1/wsdl/iib.telcel.com_1730/mexico/telcel/di/sds/bes/tt/troubleticketservice/v1.wsdl"/>
+            <produces dir="${build.generated.dir}/jax-wsCache/v1_1"/>
+        </wsimport>
+        <copy todir="${build.generated.sources.dir}/jax-ws">
+            <fileset dir="${build.generated.dir}/jax-wsCache/v1_1">
+                <include name="**/*.java"/>
+            </fileset>
+        </copy>
+    </target>
+    <target name="wsimport-client-clean-v1_1" depends="-init-project">
+        <delete dir="${build.generated.sources.dir}/jax-ws/TransformaBES"/>
+        <delete dir="${build.generated.dir}/jax-wsCache/v1_1"/>
+    </target>
+    <target name="wsimport-client-generate" depends="wsimport-client-v1, wsimport-client-v3, wsimport-client-v1_1"/>
 </project>

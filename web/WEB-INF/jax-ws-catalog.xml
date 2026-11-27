@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<catalog xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog" prefer="system">
+    <system systemId="http://iib.telcel.com:1730/mexico/telcel/di/sds/bes/tt/troubleticketservice/v1?wsdl" uri="wsdl/iib.telcel.com_1730/mexico/telcel/di/sds/bes/tt/troubleticketservice/v1.wsdl"/>
+    <system systemId="http://iib.telcel.com:1730/mexico/telcel/di/sds/bes/tt/troubleticketservice/v1?xsd=xsd0" uri="wsdl/iib.telcel.com_1730/mexico/telcel/di/sds/bes/tt/troubleticketservice/v1.xsd_xsd0.xsd"/>
+    <system systemId="http://iib.telcel.com:1730/mexico/telcel/di/sds/bes/tt/troubleticketservice/v1?xsd=xsd1" uri="wsdl/iib.telcel.com_1730/mexico/telcel/di/sds/bes/tt/troubleticketservice/v1.xsd_xsd1.xsd"/>
+    <system systemId="http://iib.telcel.com:1722/mexico/telcel/di/sds/bes/telcel/remedyservices/v3?wsdl" uri="wsdl/iib.telcel.com_1722/mexico/telcel/di/sds/bes/telcel/remedyservices/v3.wsdl"/>
+    <system systemId="http://iib.telcel.com:1722/mexico/telcel/di/sds/bes/telcel/remedyservices/v3?xsd=xsd0" uri="wsdl/iib.telcel.com_1722/mexico/telcel/di/sds/bes/telcel/remedyservices/v3.xsd_xsd0.xsd"/>
+    <system systemId="http://iib.telcel.com:1722/mexico/telcel/di/sds/bes/telcel/remedyservices/v3?xsd=xsd1" uri="wsdl/iib.telcel.com_1722/mexico/telcel/di/sds/bes/telcel/remedyservices/v3.xsd_xsd1.xsd"/>
+</catalog>

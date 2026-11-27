@@ -46,9 +46,8 @@ public class ConsumirTT {
     
     public static final Response result = new Response();
     
-    public String enviarTT(int piFolio, String psFolioBES, String psIncidente, String psCI, String psComentario, String psEstatus) throws DatatypeConfigurationException{
+    public String enviarTT(String psFolioBES, String psIncidente, String psCI, String psComentario, String psEstatus) throws DatatypeConfigurationException{
         log.info("ENVIANDO TT ************");
-        log.info("Folio: "+piFolio);
         log.info("BES TT: "+psFolioBES);
         log.info("Incidente: "+psIncidente);
         log.info("CI asociado: "+psCI);
@@ -74,7 +73,7 @@ public class ConsumirTT {
         //Objeto tipo ControlDataRequestHeaderType
         ControlDataRequestHeaderType cd = new ControlDataRequestHeaderType();
         cd.setVersion("1.0.0");
-        cd.setMessageUUID(piFolio +"-"+ psIncidente);
+        cd.setMessageUUID("1" +"-"+ psIncidente);
         cd.setRequestDate(requestDate);
         cd.setSendBy("pre-78ef7c4c-06c8-44e3-b918-56bd");
         //Objeto tipo UpdateTTPetType
